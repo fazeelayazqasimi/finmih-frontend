@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MVP Test</title>
+</head>
+<body>
+  <h1>Mihwar MVP Test</h1>
+  <button onclick="testPrices()">Get Prices</button>
+  <button onclick="testNews()">Get News</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function testPrices() {
+      const res = await fetch('http://localhost:3001/api/prices/all');
+      const data = await res.json();
+      document.getElementById('output').innerText = JSON.stringify(data, null, 2);
+    }
+
+    async function testNews() {
+      const res = await fetch('http://localhost:3001/api/prices/news');
+      const data = await res.json();
+      document.getElementById('output').innerText = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
